@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="FreelanceFlow - Generate professional invoices for your clients instantly."/>
+  <title>Time Tracking Tool | Invoices</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">⚡</div>
+      <span class="logo-text">Time Tracking Tool</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item" id="nav-dashboard">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a href="tracker.html" class="nav-item" id="nav-tracker">
+        <span class="nav-icon">⏱️</span>
+        <span class="nav-label">Time Tracker</span>
+      </a>
+      <a href="invoice.html" class="nav-item active" id="nav-invoices">
+        <span class="nav-icon">🧾</span>
+        <span class="nav-label">Invoices</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">JD</div>
+        <div class="user-info">
+          <span class="user-name">John Doe</span>
+          <span class="user-role">Freelancer</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Invoices</h1>
+        <p class="page-subtitle">Generate and manage client invoices.</p>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-primary" onclick="openNewInvoiceModal()">+ New Invoice</button>
+      </div>
+    </header>
+
+    <!-- Invoice Stats -->
+    <section class="stats-grid stats-grid--3">
+      <div class="stat-card stat-card--blue">
+        <div class="stat-header"><span class="stat-label">Total Invoiced</span><div class="stat-icon-wrap">📤</div></div>
+        <div class="stat-value" id="inv-total-amount">$0</div>
+      </div>
+      <div class="stat-card stat-card--green">
+        <div class="stat-header"><span class="stat-label">Paid</span><div class="stat-icon-wrap">✅</div></div>
+        <div class="stat-value" id="inv-paid-amount">$0</div>
+      </div>
+      <div class="stat-card stat-card--orange">
+        <div class="stat-header"><span class="stat-label">Outstanding</span><div class="stat-icon-wrap">⏳</div></div>
+        <div class="stat-value" id="inv-outstanding-amount">$0</div>
+      </div>
+    </section>
+
+    <!-- Invoice List -->
+    <section class="card invoices-list-card">
+      <div class="card-header">
+        <h2 class="card-title">All Invoices</h2>
+        <div class="filter-row">
+          <select class="form-input filter-select" id="inv-filter-client" onchange="filterInvoices()">
+            <option value="">All Clients</option>
+          </select>
+          <select class="form-input filter-select" id="inv-filter-status" onchange="filterInvoices()">
+            <option value="">All Status</option>
+            <option value="draft">Draft</option>
+            <option value="sent">Sent</option>
+            <option value="paid">Paid</option>
+            <option value="overdue">Overdue</option>
+          </select>
+        </div>
+      </div>
+      <div class="invoices-table-wrap">
+        <table class="sessions-table">
+          <thead>
+            <tr>
+              <th>Invoice #</th>
+              <th>Client</th>
+              <th>Project</th>
+              <th>Issue Date</th>
+              <th>Due Date</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="invoices-tbody">
+            <tr><td colspan="8" class="empty-td">No invoices yet. Create your first invoice!</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- New Invoice Modal -->
+  <div class="modal-overlay" id="new-invoice-modal" onclick="closeModal('new-invoice-modal')">
+    <div class="modal modal--wide" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">Create New Invoice</h2>
+        <button class="modal-close" onclick="closeModal('new-invoice-modal')">✕</button>
+      </div>
+      <form id="new-invoice-form" onsubmit="handleCreateInvoice(event)">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Client</label>
+            <select class="form-input" id="inv-client-select" onchange="loadClientProjects()" required>
+              <option value="">Select client…</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Project</label>
+            <select class="form-input" id="inv-project-select" onchange="loadProjectSessions()" required>
+              <option value="">Select project…</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Issue Date</label>
+            <input type="date" class="form-input" id="inv-issue-date" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Due Date</label>
+            <input type="date" class="form-input" id="inv-due-date" required/>
+          </div>
+        </div>
+        <!-- Sessions to Bill -->
+        <div class="form-group">
+          <label class="form-label">Sessions to Include</label>
+          <div class="invoice-sessions-list" id="invoice-sessions-list">
+            <p class="empty-state">Select a project to load sessions.</p>
+          </div>
+        </div>
+        <div class="invoice-summary-row">
+          <div class="invoice-summary-item">
+            <span>Subtotal:</span>
+            <strong id="inv-subtotal">INR0.00</strong>
+          </div>
+          <div class="invoice-summary-item">
+            <label class="form-label" style="margin:0">Tax (%)</label>
+            <input type="number" class="form-input" id="inv-tax" value="0" min="0" max="100" step="0.1"
+              oninput="recalcInvoice()" style="width:80px"/>
+          </div>
+          <div class="invoice-summary-item">
+            <span>Total:</span>
+            <strong id="inv-total" class="inv-total-big">INR0.00</strong>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes (optional)</label>
+          <textarea class="form-input form-textarea" id="inv-notes" placeholder="Payment instructions, thank you note…" rows="3"></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeModal('new-invoice-modal')">Cancel</button>
+          <button type="submit" class="btn-primary">Generate Invoice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Invoice Preview Modal -->
+  <div class="modal-overlay" id="invoice-preview-modal" onclick="closeModal('invoice-preview-modal')">
+    <div class="modal modal--preview" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">Invoice Preview</h2>
+        <div style="display:flex;gap:8px">
+          <button class="btn-secondary" onclick="printInvoice()">🖨️ Print</button>
+          <button class="modal-close" onclick="closeModal('invoice-preview-modal')">✕</button>
+        </div>
+      </div>
+      <div class="invoice-preview" id="invoice-preview-content">
+        <!-- Generated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="invoice.js"></script>
+</body>
+</html>

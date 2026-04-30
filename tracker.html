@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FreelanceFlow - Log your billable hours with an easy-to-use time tracker." />
+  <title>Time Tracking Tool | Time Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">⚡</div>
+      <span class="logo-text">Time Tracking Tool</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item" id="nav-dashboard">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a href="tracker.html" class="nav-item active" id="nav-tracker">
+        <span class="nav-icon">⏱️</span>
+        <span class="nav-label">Time Tracker</span>
+      </a>
+      <a href="invoice.html" class="nav-item" id="nav-invoices">
+        <span class="nav-icon">🧾</span>
+        <span class="nav-label">Invoices</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">JD</div>
+        <div class="user-info">
+          <span class="user-name">John Doe</span>
+          <span class="user-role">Freelancer</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Time Tracker</h1>
+        <p class="page-subtitle">Log and manage your billable hours.</p>
+      </div>
+      <div class="topbar-right">
+        <div class="date-badge">
+          <span class="date-icon">📅</span>
+          <span id="current-date">Loading...</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Timer Section -->
+    <section class="timer-section">
+      <div class="card timer-card">
+        <div class="timer-display-wrap">
+          <div class="timer-ring">
+            <svg class="timer-svg" viewBox="0 0 200 200">
+              <circle class="timer-ring-bg" cx="100" cy="100" r="88" />
+              <circle class="timer-ring-progress" id="timer-ring-progress" cx="100" cy="100" r="88"
+                stroke-dasharray="553" stroke-dashoffset="553" />
+            </svg>
+            <div class="timer-display" id="timer-display">00:00:00</div>
+          </div>
+        </div>
+        <div class="timer-controls">
+          <button class="timer-btn timer-btn--start" id="timer-start-btn" onclick="startTimer()">
+            <span class="timer-btn-icon">▶</span> Start
+          </button>
+          <button class="timer-btn timer-btn--pause" id="timer-pause-btn" onclick="pauseTimer()" style="display:none">
+            <span class="timer-btn-icon">⏸</span> Pause
+          </button>
+          <button class="timer-btn timer-btn--stop" id="timer-stop-btn" onclick="stopTimer()" style="display:none">
+            <span class="timer-btn-icon">⏹</span> Stop
+          </button>
+        </div>
+        <!-- Session Setup -->
+        <div class="session-setup">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Project</label>
+              <select class="form-input" id="timer-project-select">
+                <option value="">Select project…</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Description</label>
+              <input type="text" class="form-input" id="timer-desc-input" placeholder="What are you working on?" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Manual Log + Sessions -->
+    <section class="tracker-bottom-grid">
+      <!-- Manual Time Entry -->
+      <div class="card manual-entry-card">
+        <div class="card-header">
+          <h2 class="card-title">Manual Entry</h2>
+        </div>
+        <form id="manual-entry-form" onsubmit="handleManualEntry(event)">
+          <div class="form-group">
+            <label class="form-label">Project</label>
+            <select class="form-input" id="manual-project-select" required>
+              <option value="">Select project…</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Description</label>
+            <input type="text" class="form-input" id="manual-desc" placeholder="Task description" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Date</label>
+              <input type="date" class="form-input" id="manual-date" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Duration (hrs)</label>
+              <input type="number" class="form-input" id="manual-hours" placeholder="0.00" min="0.01" step="0.01" required />
+            </div>
+          </div>
+          <button type="submit" class="btn-primary w-full">Add Entry</button>
+        </form>
+      </div>
+
+      <!-- Sessions Log -->
+      <div class="card sessions-log-card">
+        <div class="card-header">
+          <h2 class="card-title">Time Entries</h2>
+          <div class="filter-row">
+            <select class="form-input filter-select" id="filter-project" onchange="filterSessions()">
+              <option value="">All Projects</option>
+            </select>
+            <input type="month" class="form-input filter-select" id="filter-month" onchange="filterSessions()" />
+          </div>
+        </div>
+        <div class="sessions-table-wrap">
+          <table class="sessions-table" id="sessions-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Project</th>
+                <th>Description</th>
+                <th>Duration</th>
+                <th>Amount</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="sessions-tbody">
+              <tr><td colspan="6" class="empty-td">No entries yet. Start the timer or add manually.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="sessions-total" id="sessions-total">
+          <span>Total: <strong id="total-duration">0.00 hrs</strong></span>
+          <span>Earnings: <strong id="total-amount">$0.00</strong></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="tacker.js"></script>
+</body>
+</html>

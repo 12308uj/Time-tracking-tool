@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FreelanceFlow - Professional time tracking tool for freelancers. Log billable hours, manage projects, and generate invoices." />
+  <title>Time Tracking Tool | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">⚡</div>
+      <span class="logo-text">Time Tracking Tool</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="index.html" class="nav-item active" id="nav-dashboard">
+        <span class="nav-icon">📊</span>
+        <span class="nav-label">Dashboard</span>
+      </a>
+      <a href="tracker.html" class="nav-item" id="nav-tracker">
+        <span class="nav-icon">⏱️</span>
+        <span class="nav-label">Time Tracker</span>
+      </a>
+      <a href="invoice.html" class="nav-item" id="nav-invoices">
+        <span class="nav-icon">🧾</span>
+        <span class="nav-label">Invoices</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar">JD</div>
+        <div class="user-info">
+          <span class="user-name">John Doe</span>
+          <span class="user-role">Freelancer</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle">Welcome back, John! Here's your overview.</p>
+      </div>
+      <div class="topbar-right">
+        <div class="date-badge">
+          <span class="date-icon">📅</span>
+          <span id="current-date">Loading...</span>
+        </div>
+        <a href="tracker.html" class="btn-primary">
+          <span>+ New Session</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Stats Cards -->
+    <section class="stats-grid">
+      <div class="stat-card stat-card--blue" id="stat-hours">
+        <div class="stat-header">
+          <span class="stat-label">Total Hours (Month)</span>
+          <div class="stat-icon-wrap">⏰</div>
+        </div>
+        <div class="stat-value" id="total-hours">0</div>
+        <div class="stat-change positive">↑ Loading...</div>
+      </div>
+      <div class="stat-card stat-card--purple" id="stat-earnings">
+        <div class="stat-header">
+          <span class="stat-label">Total Earnings</span>
+          <div class="stat-icon-wrap">💰</div>
+        </div>
+        <div class="stat-value" id="total-earnings">$0</div>
+        <div class="stat-change positive">↑ Loading...</div>
+      </div>
+      <div class="stat-card stat-card--green" id="stat-projects">
+        <div class="stat-header">
+          <span class="stat-label">Active Projects</span>
+          <div class="stat-icon-wrap">📁</div>
+        </div>
+        <div class="stat-value" id="active-projects">0</div>
+        <div class="stat-change neutral">→ Loading...</div>
+      </div>
+      <div class="stat-card stat-card--orange" id="stat-clients">
+        <div class="stat-header">
+          <span class="stat-label">Active Clients</span>
+          <div class="stat-icon-wrap">👥</div>
+        </div>
+        <div class="stat-value" id="active-clients">0</div>
+        <div class="stat-change neutral">→ Loading...</div>
+      </div>
+    </section>
+
+    <!-- Middle Section: Chart + Recent Sessions -->
+    <section class="middle-grid">
+      <!-- Weekly Chart -->
+      <div class="card chart-card">
+        <div class="card-header">
+          <h2 class="card-title">Weekly Hours</h2>
+          <div class="chart-legend">
+            <span class="legend-dot" style="background:#6c63ff"></span>
+            <span>Billable</span>
+          </div>
+        </div>
+        <div class="chart-container">
+          <canvas id="weeklyChart"></canvas>
+        </div>
+      </div>
+
+      <!-- Recent Sessions -->
+      <div class="card sessions-card">
+        <div class="card-header">
+          <h2 class="card-title">Recent Sessions</h2>
+          <a href="tracker.html" class="view-all-link">View All →</a>
+        </div>
+        <div class="sessions-list" id="recent-sessions">
+          <div class="empty-state">No sessions logged yet.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Section: Projects + Clients -->
+    <section class="bottom-grid">
+      <!-- Projects Overview -->
+      <div class="card projects-card">
+        <div class="card-header">
+          <h2 class="card-title">Projects</h2>
+          <button class="btn-ghost" onclick="openAddProjectModal()">+ Add</button>
+        </div>
+        <div class="projects-list" id="projects-list">
+          <div class="empty-state">No projects yet.</div>
+        </div>
+      </div>
+
+      <!-- Clients Overview -->
+      <div class="card clients-card">
+        <div class="card-header">
+          <h2 class="card-title">Clients</h2>
+          <button class="btn-ghost" onclick="openAddClientModal()">+ Add</button>
+        </div>
+        <div class="clients-list" id="clients-list">
+          <div class="empty-state">No clients yet.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Add Project Modal -->
+  <div class="modal-overlay" id="add-project-modal" onclick="closeModal('add-project-modal')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">Add New Project</h2>
+        <button class="modal-close" onclick="closeModal('add-project-modal')">✕</button>
+      </div>
+      <form id="add-project-form" onsubmit="handleAddProject(event)">
+        <div class="form-group">
+          <label class="form-label">Project Name</label>
+          <input type="text" class="form-input" id="project-name-input" placeholder="e.g. Website Redesign" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Client</label>
+          <select class="form-input" id="project-client-input" required>
+            <option value="">Select a client</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Hourly Rate ($)</label>
+          <input type="number" class="form-input" id="project-rate-input" placeholder="0.00" min="0" step="0.01" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select class="form-input" id="project-status-input">
+            <option value="active">Active</option>
+            <option value="on-hold">On Hold</option>
+            <option value="completed">Completed</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeModal('add-project-modal')">Cancel</button>
+          <button type="submit" class="btn-primary">Add Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add Client Modal -->
+  <div class="modal-overlay" id="add-client-modal" onclick="closeModal('add-client-modal')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <h2 class="modal-title">Add New Client</h2>
+        <button class="modal-close" onclick="closeModal('add-client-modal')">✕</button>
+      </div>
+      <form id="add-client-form" onsubmit="handleAddClient(event)">
+        <div class="form-group">
+          <label class="form-label">Client Name</label>
+          <input type="text" class="form-input" id="client-name-input" placeholder="e.g. Acme Corp" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email</label>
+          <input type="email" class="form-input" id="client-email-input" placeholder="client@example.com" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Company (optional)</label>
+          <input type="text" class="form-input" id="client-company-input" placeholder="Company name" />
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-secondary" onclick="closeModal('add-client-modal')">Cancel</button>
+          <button type="submit" class="btn-primary">Add Client</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="auth.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

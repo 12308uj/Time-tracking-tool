@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Time Tracking Tool</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon">⚡</div>
+      <span class="logo-text">Time Tracking Tool</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="admin.html" class="nav-item active">
+        <span class="nav-icon">🛡️</span>
+        <span class="nav-label">System Overview</span>
+      </a>
+      <a href="#" class="nav-item" onclick="DB.logout(); window.location.href='login.html';">
+        <span class="nav-icon" style="color: var(--red);">🚪</span>
+        <span class="nav-label" style="color: var(--red);">Logout</span>
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="user-avatar" id="admin-avatar">AD</div>
+        <div class="user-info">
+          <span class="user-name" id="admin-name">Admin</span>
+          <span class="user-role" id="admin-role">Administrator</span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <header class="topbar">
+      <div class="topbar-left">
+        <h1 class="page-title">Admin Dashboard</h1>
+        <p class="page-subtitle">Platform overview and user management.</p>
+      </div>
+      <div class="topbar-right">
+        <div class="date-badge">
+          <span class="date-icon">📅</span>
+          <span id="current-date">Loading...</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="stats-grid">
+      <div class="stat-card stat-card--purple">
+        <div class="stat-header">
+          <span class="stat-label">Total Users</span>
+          <div class="stat-icon-wrap">👥</div>
+        </div>
+        <div class="stat-value" id="sys-total-users">0</div>
+        <div class="stat-change positive">Active Accounts</div>
+      </div>
+      <div class="stat-card stat-card--blue">
+        <div class="stat-header">
+          <span class="stat-label">Total Projects</span>
+          <div class="stat-icon-wrap">📁</div>
+        </div>
+        <div class="stat-value" id="sys-total-projects">0</div>
+        <div class="stat-change neutral">Platform-wide</div>
+      </div>
+      <div class="stat-card stat-card--green">
+        <div class="stat-header">
+          <span class="stat-label">Total Sessions</span>
+          <div class="stat-icon-wrap">⏱️</div>
+        </div>
+        <div class="stat-value" id="sys-total-sessions">0</div>
+        <div class="stat-change neutral">Tracked</div>
+      </div>
+      <div class="stat-card stat-card--orange">
+        <div class="stat-header">
+          <span class="stat-label">Total Invoices</span>
+          <div class="stat-icon-wrap">🧾</div>
+        </div>
+        <div class="stat-value" id="sys-total-invoices">0</div>
+        <div class="stat-change neutral">Generated</div>
+      </div>
+    </section>
+
+    <section class="middle-grid" style="grid-template-columns: 1fr;">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Registered Users</h2>
+        </div>
+        <div class="users-table-wrap">
+          <table class="users-table">
+            <thead>
+              <tr>
+                <th>User</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Clients</th>
+                <th>Projects</th>
+              </tr>
+            </thead>
+            <tbody id="users-tbody">
+              <!-- Users will be loaded here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
